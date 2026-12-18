@@ -23,4 +23,6 @@ bin/
 logs/
 *.log
 
-# Config files with
+# Config files with secrets
+config.properties
+src/main/resources/config.properties
