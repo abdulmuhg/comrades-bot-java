@@ -58,6 +58,8 @@ bot.token=YOUR_BOT_TOKEN_HERE
 
 Replace `YOUR_BOT_TOKEN_HERE` with your actual Discord bot token.
 
+`config.properties` is listed in `.gitignore`: never commit it. `config.properties.example` shows the format.
+
 ### Run the Bot
 
 ```bash
