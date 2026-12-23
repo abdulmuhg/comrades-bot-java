@@ -2,6 +2,8 @@
 
 A small Discord music bot written in Java with JDA and LavaPlayer. Members queue songs by name or URL, and the bot plays them in their voice channel.
 
+> A small project from April 2025, kept for reference and no longer maintained. It needs one code change before it can log in; see [Status](#status).
+
 ![Java](https://img.shields.io/badge/Java-11+-ED8B00?logo=openjdk&logoColor=white)
 ![JDA](https://img.shields.io/badge/JDA-5.0%20beta-5865F2?logo=discord&logoColor=white)
 ![Status](https://img.shields.io/badge/status-not%20maintained-lightgrey)
@@ -10,10 +12,10 @@ A small Discord music bot written in Java with JDA and LavaPlayer. Members queue
 
 | Command | What it does |
 | --- | --- |
-| `!play <song or URL>` | Joins your voice channel and plays the track, or adds it to the queue |
+| `!play <song or URL>` | Joins your voice channel and plays the track or playlist, or adds it to the queue. Plain text searches YouTube and takes the first result |
 | `!skip` | Skips the current track |
-| `!stop` | Stops playback and clears the queue |
-| `!queue` | Lists the queued tracks |
+| `!stop` | Stops playback, clears the queue and leaves the voice channel |
+| `!queue` | Shows the current track and the next 10 in the queue, with who asked for each |
 | `!help` | Shows the commands |
 
 ## How it's built
@@ -30,7 +32,7 @@ Java · JDA 5 · LavaPlayer (fork) · SLF4J and Logback · Gradle with the Shado
 
 ## Running it
 
-You need Java 11+ and a bot token from the [Discord Developer Portal](https://discord.com/developers/applications) with the Message Content and Server Members intents turned on.
+`MusicBot` currently passes an empty token to JDA, so load `bot.token` from `config.properties` there first. You also need Java 11+ and a bot token from the [Discord Developer Portal](https://discord.com/developers/applications) with the Message Content and Server Members intents turned on.
 
 ```bash
 git clone https://github.com/abdulmuhg/comrades-bot-java.git
@@ -39,6 +41,8 @@ cp config.properties.example config.properties   # put your token in it; it's gi
 ./gradlew shadowJar
 java -jar build/libs/discord-music-bot.jar
 ```
+
+Keep your token out of git: `config.properties` is in `.gitignore`, and only the placeholder `config.properties.example` is committed.
 
 ## Status
 
