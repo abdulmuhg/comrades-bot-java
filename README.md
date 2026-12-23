@@ -1,128 +1,54 @@
-# Discord Music Bot
+# Comrades Music Bot (Java)
 
-A Java-based Discord bot that allows you to play music in your Discord server voice channels.
+A small Discord music bot written in Java with JDA and LavaPlayer. Members queue songs by name or URL, and the bot plays them in their voice channel.
 
-## Features
+> A small project from April 2025, kept for reference and no longer maintained. It needs one code change before it can log in; see [Status](#status).
 
-- Play music from YouTube, SoundCloud, and other sources
-- Queue system for multiple tracks
-- Skip, stop, and view queue commands
-- Simple and easy-to-use command system
-- Built with JDA (Java Discord API) and LavaPlayer
+![Java](https://img.shields.io/badge/Java-11+-ED8B00?logo=openjdk&logoColor=white)
+![JDA](https://img.shields.io/badge/JDA-5.0%20beta-5865F2?logo=discord&logoColor=white)
+![Status](https://img.shields.io/badge/status-not%20maintained-lightgrey)
 
 ## Commands
 
-- `!play <song name or URL>` - Play a song or add it to the queue
-- `!skip` - Skip the current song
-- `!stop` - Stop playback and clear the queue
-- `!queue` - View the current queue
-- `!help` - Show this help message
+| Command | What it does |
+| --- | --- |
+| `!play <song or URL>` | Joins your voice channel and plays the track or playlist, or adds it to the queue. Plain text searches YouTube and takes the first result |
+| `!skip` | Skips the current track |
+| `!stop` | Stops playback, clears the queue and leaves the voice channel |
+| `!queue` | Shows the current track and the next 10 in the queue, with who asked for each |
+| `!help` | Shows the commands |
 
-## Requirements
+## How it's built
 
-- Java 11 or higher
-- Gradle 7.0 or higher (for building)
-- A Discord Bot Token
+| Class | Role |
+| --- | --- |
+| `MusicBot` | Entry point: builds the JDA client with the message and voice intents |
+| `CommandManager` | Parses `!` commands from chat |
+| `PlayerManager`, `GuildMusicManager` | One LavaPlayer audio player per server |
+| `TrackScheduler` | The queue: plays the next track when one ends |
+| `AudioPlayerSendHandler` | Streams LavaPlayer audio frames to Discord |
 
-## Setup and Installation
+Java · JDA 5 · LavaPlayer (fork) · SLF4J and Logback · Gradle with the Shadow plugin
 
-### Create a Discord Bot
+## Running it
 
-1. Go to the [Discord Developer Portal](https://discord.com/developers/applications)
-2. Click "New Application" and give it a name
-3. Go to the "Bot" tab and click "Add Bot"
-4. Under "Privileged Gateway Intents," enable:
-   - SERVER MEMBERS INTENT
-   - MESSAGE CONTENT INTENT
-   - PRESENCE INTENT
-5. Copy your bot token (you'll need this later)
-
-### Clone and Build the Bot
+`MusicBot` currently passes an empty token to JDA, so load `bot.token` from `config.properties` there first. You also need Java 11+ and a bot token from the [Discord Developer Portal](https://discord.com/developers/applications) with the Message Content and Server Members intents turned on.
 
 ```bash
-# Clone the repository
-git clone https://github.com/abdulmuhg/comrades-bot.git
-cd comrades-bot
-
-# Build the project
+git clone https://github.com/abdulmuhg/comrades-bot-java.git
+cd comrades-bot-java
+cp config.properties.example config.properties   # put your token in it; it's gitignored
 ./gradlew shadowJar
-```
-
-### Configure the Bot
-
-Create a file called `config.properties` in `src/main/resources/` with the following content:
-
-```properties
-bot.token=YOUR_BOT_TOKEN_HERE
-```
-
-Replace `YOUR_BOT_TOKEN_HERE` with your actual Discord bot token.
-
-`config.properties` is listed in `.gitignore`: never commit it. `config.properties.example` shows the format.
-
-### Run the Bot
-
-```bash
 java -jar build/libs/discord-music-bot.jar
 ```
 
-### Invite the Bot to Your Server
+Keep your token out of git: `config.properties` is in `.gitignore`, and only the placeholder `config.properties.example` is committed.
 
-1. Go to the [Discord Developer Portal](https://discord.com/developers/applications)
-2. Select your application
-3. Go to the "OAuth2" → "URL Generator" tab
-4. Select the following scopes:
-   - `bot`
-   - `applications.commands` (optional, for future slash command support)
-5. Select the following bot permissions:
-   - Send Messages
-   - Connect
-   - Speak
-   - Use Voice Activity
-   - Read Message History
-6. Copy the generated URL
-7. Open the URL in your browser and select your server
+## Status
 
-## Usage
+Built in April 2025 as a quick music-bot experiment and no longer maintained. For a fuller bot, see [comrades](https://github.com/abdulmuhg/comrades) (Kotlin, slash commands, moderation tools).
 
-1. Join a voice channel in your Discord server
-2. Use `!play <song name or URL>` to play music
-3. Use other commands as needed
+Known gaps if you pick it up:
 
-## Building from Source
-
-If you want to modify the bot and build it yourself:
-
-```bash
-git clone https://github.com/abdulmuhg/comrades-bot.git
-cd comrades-bot
-./gradlew shadowJar
-```
-
-The built JAR file will be in `build/libs/`.
-
-## Troubleshooting
-
-### Bot can't play YouTube videos
-
-This is usually due to YouTube's API changes. Try:
-- Updating LavaPlayer to the latest version
-- Using direct audio file URLs or non-YouTube sources
-- Check your network configuration
-
-### Bot can't find config file
-
-Ensure your `config.properties` file is in the correct location and has the right permissions.
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## Acknowledgments
-
-- [JDA (Java Discord API)](https://github.com/DV8FromTheWorld/JDA)
-- [LavaPlayer](https://github.com/sedmelluq/lavaplayer)
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
+- `MusicBot` doesn't read `config.properties` yet: the token loading was taken out, so the bot won't log in until it's added back.
+- YouTube playback depends on the LavaPlayer fork keeping up with YouTube changes.
