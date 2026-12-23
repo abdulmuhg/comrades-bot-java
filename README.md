@@ -30,7 +30,7 @@ Java · JDA 5 · LavaPlayer (fork) · SLF4J and Logback · Gradle with the Shado
 
 ## Running it
 
-You need Java 11+ and a bot token from the [Discord Developer Portal](https://discord.com/developers/applications) with the Message Content intent turned on.
+You need Java 11+ and a bot token from the [Discord Developer Portal](https://discord.com/developers/applications) with the Message Content and Server Members intents turned on.
 
 ```bash
 git clone https://github.com/abdulmuhg/comrades-bot-java.git
@@ -42,7 +42,7 @@ java -jar build/libs/discord-music-bot.jar
 
 ## Status
 
-Built in April 2025 as a quick music-bot experiment and no longer maintained. Its bigger sibling, [comrades](https://github.com/abdulmuhg/comrades) (Kotlin, slash commands, moderation tools), is where that work continued.
+Built in April 2025 as a quick music-bot experiment and no longer maintained. For a fuller bot, see [comrades](https://github.com/abdulmuhg/comrades) (Kotlin, slash commands, moderation tools).
 
 Known gaps if you pick it up:
 
